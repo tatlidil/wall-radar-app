@@ -1,0 +1,68 @@
+name: WallRadar
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget: { iOS: "26.0" }
+  createIntermediateGroups: true
+  # For phones in neither language: English, like the app itself.
+  developmentLanguage: en
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "0.2"
+    CURRENT_PROJECT_VERSION: "2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  RadarKit: { path: Packages/RadarKit }
+  Sonar: { path: Packages/Sonar }
+  Contact: { path: Packages/Contact }
+  Radio: { path: Packages/Radio }
+  Link: { path: Packages/Link }
+  Xray: { path: Packages/Xray }
+targets:
+  WallRadar:
+    type: application
+    platform: iOS
+    sources: [{ path: App }]
+    dependencies:
+      - package: RadarKit
+      - { package: Sonar, products: [SonarCore, SonarUI] }
+      - { package: Contact, products: [ContactCore, ContactUI] }
+      - { package: Radio, products: [RadioCore, RadioUI] }
+      - { package: Link, products: [LinkCore, LinkUI] }
+      - { package: Xray, products: [XrayCore, XrayUI] }
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.wallradar, TARGETED_DEVICE_FAMILY: "1", ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Duvar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Guard mode goes on while the phone is locked.
+        UIBackgroundModes: [audio]
+        # Turkish and English are in App/*.lproj.
+        NSMicrophoneUsageDescription: "To measure footsteps and household sounds in the wall, and the sonar echo. While guarding the home, also when the phone is locked. No sound is recorded or leaves the phone."
+        NSBluetoothAlwaysUsageDescription: "To sense movement from changes in the signal of Bluetooth devices in your home. It never connects to any device."
+        NSCameraUsageDescription: "To scan the room with LiDAR, draw on the wall, and find people and pets when this phone is the room phone. No images are recorded."
+        NSMotionUsageDescription: "To measure vibration in the wall and to tell that the phone is lying still. While guarding the home, also when the phone is locked."
+        NSLocalNetworkUsageDescription: "To find and connect to the second phone in the same home. Nothing is sent to the internet."
+        NSBonjourServices: [_wallradar._tcp]
+  WallRadarTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [{ path: Tests }]
+    dependencies: [{ target: WallRadar }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.wallradar.tests, GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  WallRadar:
+    build: { targets: { WallRadar: all } }
+    run: { config: Debug }
+    test: { config: Debug, targets: [WallRadarTests] }

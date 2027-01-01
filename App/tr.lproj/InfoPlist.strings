@@ -1,0 +1,5 @@
+"NSMicrophoneUsageDescription" = "Duvardaki adım ve ev seslerini ve sonar yankısını ölçmek için; evi dinlerken telefon kilitliyken de. Ses kaydedilmez, telefondan çıkmaz.";
+"NSBluetoothAlwaysUsageDescription" = "Evdeki Bluetooth cihazlarının sinyalindeki dalgalanmadan hareketi sezmek için. Hiçbir cihaza bağlanmaz.";
+"NSCameraUsageDescription" = "Odayı LiDAR ile taramak, duvarın üstüne çizmek ve oda telefonu modunda insan ve hayvanı bulmak için. Görüntü kaydedilmez.";
+"NSMotionUsageDescription" = "Duvardaki titreşimi ölçmek ve telefonun sabit durduğunu anlamak için; evi dinlerken telefon kilitliyken de.";
+"NSLocalNetworkUsageDescription" = "Aynı evdeki ikinci telefonu bulmak ve ona bağlanmak için. İnternete bir şey gönderilmez.";

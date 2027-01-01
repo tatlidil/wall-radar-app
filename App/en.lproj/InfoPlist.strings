@@ -1,0 +1,5 @@
+"NSMicrophoneUsageDescription" = "To measure footsteps and household sounds in the wall, and the sonar echo. While guarding the home, also when the phone is locked. No sound is recorded or leaves the phone.";
+"NSBluetoothAlwaysUsageDescription" = "To sense movement from changes in the signal of Bluetooth devices in your home. It never connects to any device.";
+"NSCameraUsageDescription" = "To scan the room with LiDAR, draw on the wall, and find people and pets when this phone is the room phone. No images are recorded.";
+"NSMotionUsageDescription" = "To measure vibration in the wall and to tell that the phone is lying still. While guarding the home, also when the phone is locked.";
+"NSLocalNetworkUsageDescription" = "To find and connect to the second phone in the same home. Nothing is sent to the internet.";

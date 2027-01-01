@@ -1,0 +1,29 @@
+# Secrets and signing
+.env*
+.dev.vars
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.key
+*.pem
+*token*
+*cookie*
+keys/
+tools/asc.env
+PRIVATE.md
+
+# Build output
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM*
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.build/
+
+# macOS
+.DS_Store
+*.xcodeproj/
